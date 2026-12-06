@@ -448,7 +448,7 @@
 
   window.addEventListener('keydown', e => {
     if (state.mode !== 'playing' || e.repeat) return;
-    if (e.code === 'Enter') {
+    if (e.code === 'Enter' || e.code === 'Space') {
       e.preventDefault();
       confirmCombination();
     } else if (e.code === 'Backspace') {
