@@ -165,6 +165,14 @@
     return Math.max(min, Math.min(max, val));
   }
 
+  function lerp(a, b, t) {
+    return a + (b - a) * clamp(t, 0, 1);
+  }
+
+  function distance(x1, y1, x2, y2) {
+    return Math.hypot(x2 - x1, y2 - y1);
+  }
+
   function safeCanvasContext(canvas) {
     if (!canvas || typeof canvas.getContext !== 'function') return null;
     return canvas.getContext('2d');
@@ -266,6 +274,8 @@
     bindSoundButton,
     fitCanvasToContainer,
     clamp,
+    lerp,
+    distance,
     safeCanvasContext,
     debounce,
     safeStorageAvailable,
