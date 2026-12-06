@@ -488,6 +488,7 @@ button {
 }
 
 .welcome-panel {
+  transition: transform var(--transition-fast), border-color var(--transition-fast);
   background: rgba(12, 18, 38, 0.82);
   border: 1px solid rgba(148, 163, 184, 0.18);
   border-radius: var(--radius-md);
@@ -552,4 +553,9 @@ button {
   .game-stage-wrap {
     min-height: 320px;
   }
+}
+
+.welcome-panel:hover {
+  transform: translateY(-2px);
+  border-color: var(--theme-border, var(--border-glow));
 }
