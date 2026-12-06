@@ -489,7 +489,14 @@
   document.getElementById('startBtn').addEventListener('click', () => {
     audio.click();
     menuOverlay.classList.add('hidden');
-    generateLevel(0, false);
+    window.addEventListener('keydown', e => {
+    if (e.repeat) return;
+    if ((e.code === 'Escape' || e.code === 'KeyP') && (state.mode === 'playing' || state.mode === 'paused')) {
+      document.getElementById('pauseBtn').click();
+    }
+  });
+
+  generateLevel(0, false);
     state.mode = 'playing';
   });
 
@@ -563,7 +570,14 @@
   document.getElementById('retryBtn').addEventListener('click', () => {
     audio.click();
     endOverlay.classList.add('hidden');
-    generateLevel(0, false);
+    window.addEventListener('keydown', e => {
+    if (e.repeat) return;
+    if ((e.code === 'Escape' || e.code === 'KeyP') && (state.mode === 'playing' || state.mode === 'paused')) {
+      document.getElementById('pauseBtn').click();
+    }
+  });
+
+  generateLevel(0, false);
     state.mode = 'playing';
   });
 
@@ -574,13 +588,27 @@
       menuOverlay.classList.add('hidden');
       pauseOverlay.classList.add('hidden');
       endOverlay.classList.add('hidden');
-      generateLevel(0, false);
+      window.addEventListener('keydown', e => {
+    if (e.repeat) return;
+    if ((e.code === 'Escape' || e.code === 'KeyP') && (state.mode === 'playing' || state.mode === 'paused')) {
+      document.getElementById('pauseBtn').click();
+    }
+  });
+
+  generateLevel(0, false);
       state.mode = 'playing';
     },
     onReturnWelcome: () => {
       pauseOverlay.classList.add('hidden');
       endOverlay.classList.add('hidden');
       state.mode = 'menu';
+    }
+  });
+
+  window.addEventListener('keydown', e => {
+    if (e.repeat) return;
+    if ((e.code === 'Escape' || e.code === 'KeyP') && (state.mode === 'playing' || state.mode === 'paused')) {
+      document.getElementById('pauseBtn').click();
     }
   });
 
