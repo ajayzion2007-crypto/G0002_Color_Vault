@@ -27,4 +27,18 @@ if (html.includes('../')) {
   process.exit(1);
 }
 
+for (const file of ['css/common.css', 'css/style.css', 'js/common.js', 'js/game.js']) {
+  const size = fs.statSync(file).size;
+  if (size < 50) {
+    console.error(`File unexpectedly small: ${file} (${size} bytes)`);
+    process.exit(1);
+  }
+}
+
+const gameJs = fs.readFileSync('js/game.js', 'utf8');
+if (!gameJs.includes('requestAnimationFrame')) {
+  console.error('Missing requestAnimationFrame game loop in js/game.js');
+  process.exit(1);
+}
+
 console.log('Smoke check passed: all required standalone files and relative paths verified.');
