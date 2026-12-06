@@ -559,3 +559,12 @@ button {
   transform: translateY(-2px);
   border-color: var(--theme-border, var(--border-glow));
 }
+
+body {
+  overflow-x: hidden;
+}
+
+.gh-btn,
+.welcome-play-btn {
+  touch-action: manipulation;
+}
