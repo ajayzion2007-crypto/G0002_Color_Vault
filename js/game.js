@@ -329,6 +329,13 @@
     ctx.strokeRect(110, 24, W - 220, 250);
     ctx.fillStyle = 'rgba(18, 16, 40, 0.72)';
     ctx.fillRect(110, 24, W - 220, 250);
+
+    // Vault tumbler lock progress bar
+    const seqPct = state.targetSeq.length > 0 ? state.selectedSeq.length / state.targetSeq.length : 0;
+    ctx.fillStyle = 'rgba(236, 72, 153, 0.18)';
+    ctx.fillRect(110, 24, W - 220, 5);
+    ctx.fillStyle = seqPct >= 1 ? '#10b981' : '#00f0ff';
+    ctx.fillRect(110, 24, (W - 220) * seqPct, 5);
     ctx.restore();
 
     // Target and Selected Sequences
