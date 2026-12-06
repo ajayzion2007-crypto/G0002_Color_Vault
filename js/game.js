@@ -168,6 +168,7 @@
     const match = state.targetSeq.every((c, idx) => state.selectedSeq[idx] && state.selectedSeq[idx].name === c.name);
     if (match) {
       audio.victory();
+      if (state.attemptsLeft === LEVELS[state.levelIdx].attempts) state.score += 50;
       state.doorOpenAnim = 1;
       state.score += 200 + Math.round(state.timeLeft * 4) + state.attemptsLeft * 25;
       window.GameHub.GameStorage.setHighScore(GAME_ID, state.score);
