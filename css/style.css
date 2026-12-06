@@ -30,3 +30,13 @@ body.theme-vault {
   border-color: rgba(236, 72, 153, 0.45);
   color: #f472b6;
 }
+
+.gh-btn:focus-visible {
+  outline: 2px solid #f472b6;
+  outline-offset: 2px;
+}
+
+@media (max-width: 640px) {
+  .welcome-title { font-size: 1.9rem; }
+  .welcome-play-btn { width: 100%; }
+}
