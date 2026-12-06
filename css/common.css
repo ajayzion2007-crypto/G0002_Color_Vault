@@ -28,6 +28,8 @@
   --radius-md: 14px;
   --radius-lg: 20px;
   --shadow-glow: 0 0 24px rgba(0, 240, 255, 0.18);
+  --transition-fast: 0.18s ease;
+  --focus-ring: 0 0 0 3px rgba(0, 240, 255, 0.35);
 }
 
 *, *::before, *::after {
@@ -526,4 +528,8 @@ button {
   .welcome-hero {
     grid-template-columns: 1fr;
   }
+}
+
+.gh-btn:focus-visible {
+  box-shadow: var(--focus-ring);
 }
