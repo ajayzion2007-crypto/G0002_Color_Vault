@@ -160,6 +160,16 @@
     canvas.height = logicalHeight;
   }
 
+  /* ---------- Math & Safe Canvas Helpers ---------- */
+  function clamp(val, min, max) {
+    return Math.max(min, Math.min(max, val));
+  }
+
+  function safeCanvasContext(canvas) {
+    if (!canvas || typeof canvas.getContext !== 'function') return null;
+    return canvas.getContext('2d');
+  }
+
   /* ---------- Time Formatter ---------- */
   function formatTime(seconds) {
     const s = Math.max(0, Math.floor(seconds));
@@ -236,6 +246,8 @@
     GameAudio,
     bindSoundButton,
     fitCanvasToContainer,
+    clamp,
+    safeCanvasContext,
     formatTime,
     initStandaloneShell
   };
