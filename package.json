@@ -1,0 +1,10 @@
+{
+  "name": "g0002-color-vault",
+  "version": "1.0.0",
+  "description": "Crack 10 neon security vaults by matching target color sequences using static and periodically shifting color keys.",
+  "scripts": {
+    "start": "python -m http.server 5500",
+    "test": "node tests/smoke-check.mjs"
+  },
+  "license": "MIT"
+}
