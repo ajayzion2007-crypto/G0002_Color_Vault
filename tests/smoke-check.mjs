@@ -1,0 +1,30 @@
+import fs from 'node:fs';
+import path from 'node:path';
+
+const required = [
+  'index.html',
+  'README.md',
+  'LICENSE',
+  'package.json',
+  'css/common.css',
+  'css/style.css',
+  'js/common.js',
+  'js/game.js',
+  'assets/icons/gamehub.svg',
+  '.github/workflows/deploy.yml'
+];
+
+for (const file of required) {
+  if (!fs.existsSync(path.resolve(file))) {
+    console.error(`Missing required file: ${file}`);
+    process.exit(1);
+  }
+}
+
+const html = fs.readFileSync('index.html', 'utf8');
+if (html.includes('../')) {
+  console.error('Found disallowed ../ cross-repository path in index.html');
+  process.exit(1);
+}
+
+console.log('Smoke check passed: all required standalone files and relative paths verified.');
