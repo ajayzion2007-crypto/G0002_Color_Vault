@@ -170,6 +170,25 @@
     return canvas.getContext('2d');
   }
 
+  function debounce(fn, wait = 150) {
+    let t = null;
+    return function (...args) {
+      clearTimeout(t);
+      t = setTimeout(() => fn.apply(this, args), wait);
+    };
+  }
+
+  function safeStorageAvailable() {
+    try {
+      const k = '__gh_test__';
+      localStorage.setItem(k, '1');
+      localStorage.removeItem(k);
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
   /* ---------- Time Formatter ---------- */
   function formatTime(seconds) {
     const s = Math.max(0, Math.floor(seconds));
@@ -248,6 +267,8 @@
     fitCanvasToContainer,
     clamp,
     safeCanvasContext,
+    debounce,
+    safeStorageAvailable,
     formatTime,
     initStandaloneShell
   };
