@@ -249,6 +249,12 @@
       });
     }
 
+    window.addEventListener('keydown', e => {
+      if (e.code === 'Escape' && welcomeInstrModal && !welcomeInstrModal.classList.contains('hidden')) {
+        welcomeInstrModal.classList.add('hidden');
+      }
+    });
+
     if (closeWelcomeInstrBtn && welcomeInstrModal) {
       closeWelcomeInstrBtn.addEventListener('click', () => {
         if (options && options.audio) options.audio.click();
