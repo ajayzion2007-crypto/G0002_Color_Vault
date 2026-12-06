@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>G0002 – Color Vault | Neon Security Puzzle</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/icons/gamehub.svg" />
+  <link rel="stylesheet" href="./css/common.css" />
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body class="theme-vault">
+  <div id="welcomePage" class="welcome-page">
+    <div class="vault-bg-neon" aria-hidden="true"></div>
+
+    <header class="welcome-topbar">
+      <div class="welcome-badges">
+        <span class="game-id-badge">G0002</span>
+        <span class="welcome-pill">Genre: Puzzle</span>
+        <span class="welcome-pill">Difficulty: Medium</span>
+      </div>
+      <div class="welcome-cta-row">
+        <button type="button" id="welcomeSoundBtn" class="gh-btn gh-btn-sm">Sound: ON</button>
+      </div>
+    </header>
+
+    <main class="welcome-main">
+      <section class="welcome-hero">
+        <div>
+          <p class="welcome-subtitle">CRACK THE CODE. UNLOCK THE VAULT.</p>
+          <h1 class="welcome-title">COLOR VAULT</h1>
+          <p class="welcome-desc">
+            Breach 10 high-security neon vaults before the countdown expires. Match each door's target color sequence using static and periodically shifting color keys, manage your attempts, and deploy hints when security tightens.
+          </p>
+          <div class="welcome-cta-row">
+            <button type="button" id="welcomePlayBtn" class="gh-btn welcome-play-btn">PLAY GAME</button>
+            <button type="button" id="welcomeInstrBtn" class="gh-btn">INSTRUCTIONS</button>
+          </div>
+        </div>
+
+        <div class="welcome-preview" aria-label="Neon Color Vault Preview">
+          <svg viewBox="0 0 360 240">
+            <rect x="40" y="24" width="280" height="192" rx="16" fill="rgba(18,16,40,0.9)" stroke="#ec4899" stroke-width="2.5"/>
+            <rect x="70" y="48" width="44" height="34" rx="8" fill="#00f0ff"/>
+            <rect x="128" y="48" width="44" height="34" rx="8" fill="#ec4899"/>
+            <rect x="186" y="48" width="44" height="34" rx="8" fill="#f59e0b"/>
+            <rect x="244" y="48" width="44" height="34" rx="8" fill="#10b981"/>
+            <circle cx="95" cy="145" r="22" fill="#00f0ff" stroke="#fff" stroke-width="2"/>
+            <circle cx="152" cy="145" r="22" fill="#ec4899" stroke="#fff" stroke-width="2"/>
+            <circle cx="208" cy="145" r="22" fill="#f59e0b" stroke="#fff" stroke-width="2" class="vault-pulse"/>
+            <circle cx="265" cy="145" r="22" fill="#a855f7" stroke="#fff" stroke-width="2"/>
+          </svg>
+        </div>
+      </section>
+
+      <section class="welcome-info-grid">
+        <article class="welcome-panel">
+          <h3>How to Play</h3>
+          <p>
+            1. Observe the target color combination at the top of the vault door.<br/>
+            2. Click the matching color keys (or press <strong>1–8</strong>). Keys with rotating pink arcs shift colors every few seconds!<br/>
+            3. Press <strong>ENTER</strong> or click <strong>UNLOCK DOOR</strong> to verify your sequence across 10 escalating vaults.
+          </p>
+        </article>
+        <article class="welcome-panel">
+          <h3>Keyboard &amp; Mouse Controls</h3>
+          <ul class="controls-list">
+            <li><span>Select Color Key</span><span class="key-cap">Click / 1-8</span></li>
+            <li><span>Confirm Combination</span><span class="key-cap">ENTER</span></li>
+            <li><span>Remove Last Selection</span><span class="key-cap">BACKSPACE</span></li>
+          </ul>
+        </article>
+      </section>
+    </main>
+
+    <footer class="welcome-footer">
+      G0002 – Color Vault • Team T113 • <a href="https://github.com/ajayzion2007-crypto/G0002_Color_Vault" target="_blank" rel="noopener">GitHub Repository</a>
+    </footer>
+
+    <div id="welcomeInstrModal" class="game-overlay hidden">
+      <div class="overlay-card">
+        <h2>VAULT CRACKING GUIDE</h2>
+        <p>Match the target color sequence shown above the vault door before time or attempts run out.</p>
+        <ul class="controls-list">
+          <li><span>Shifting Keys</span><span>Keys with a rotating ring change color every few seconds — time your click!</span></li>
+          <li><span>Confirm</span><span>Press <strong>ENTER</strong> or click <strong>UNLOCK DOOR</strong> once your sequence is full.</span></li>
+          <li><span>Mistakes</span><span>Wrong sequences cost 1 attempt and 4 seconds on the clock.</span></li>
+        </ul>
+        <div class="overlay-actions">
+          <button type="button" id="closeWelcomeInstrBtn" class="gh-btn gh-btn-primary">Ready</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="gameShell" class="game-shell hidden">
+    <header class="game-topbar">
+      <div class="game-brand">
+        <span class="game-id-badge">G0002</span>
+        <div class="game-title-group">
+          <h1>COLOR VAULT</h1>
+          <span>Puzzle • Neon Security Vault</span>
+        </div>
+      </div>
+      <div class="game-controls-bar">
+        <button type="button" id="hintBtn" class="gh-btn gh-btn-sm gh-btn-cyan">Hint</button>
+        <button type="button" id="resetPuzzleBtn" class="gh-btn gh-btn-sm">Reset Sequence</button>
+        <button type="button" id="soundBtn" class="gh-btn gh-btn-sm">Sound: ON</button>
+        <button type="button" id="instructionsBtn" class="gh-btn gh-btn-sm">Instructions</button>
+        <button type="button" id="pauseBtn" class="gh-btn gh-btn-sm">Pause</button>
+        <button type="button" id="restartBtn" class="gh-btn gh-btn-sm">Restart</button>
+        <button type="button" class="gh-btn gh-btn-sm back-to-welcome-btn">Welcome Page</button>
+      </div>
+    </header>
+
+    <section class="game-hud" aria-label="Game Status">
+      <div class="hud-item">
+        <span class="hud-label">Vault Level</span>
+        <span class="hud-value" id="hudLevel">1 / 10</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">Attempts Left</span>
+        <span class="hud-value" id="hudAttempts">5</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">Timer</span>
+        <span class="hud-value" id="hudTimer">00:45</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">Hints Left</span>
+        <span class="hud-value" id="hudHints">3</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">Score</span>
+        <span class="hud-value" id="hudScore">0</span>
+      </div>
+    </section>
+
+    <main class="game-stage-wrap">
+      <canvas id="gameCanvas" class="game-canvas" width="960" height="580"></canvas>
+
+      <div id="menuOverlay" class="game-overlay hidden">
+        <div class="overlay-card">
+          <h2>COLOR VAULT</h2>
+          <p>Crack 10 neon security vaults!</p>
+          <div class="overlay-actions">
+            <button type="button" id="startBtn" class="gh-btn gh-btn-primary">Unlock Vaults</button>
+            <button type="button" id="menuInstrBtn" class="gh-btn">How to Play</button>
+            <button type="button" class="gh-btn back-to-welcome-btn">Welcome Page</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="instrOverlay" class="game-overlay hidden">
+        <div class="overlay-card">
+          <h2>VAULT CRACKING GUIDE</h2>
+          <p>Match the target color sequence shown above the vault door before time or attempts run out.</p>
+          <ul class="controls-list">
+            <li><span>Shifting Keys</span><span>Keys with a rotating ring change color every few seconds — time your click!</span></li>
+            <li><span>Confirm</span><span>Press <strong>ENTER</strong> or click <strong>UNLOCK DOOR</strong> once your sequence is full.</span></li>
+            <li><span>Mistakes</span><span>Wrong sequences cost 1 attempt and 4 seconds on the clock.</span></li>
+          </ul>
+          <div class="overlay-actions">
+            <button type="button" id="closeInstrBtn" class="gh-btn gh-btn-primary">Ready</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="pauseOverlay" class="game-overlay hidden">
+        <div class="overlay-card">
+          <h2>VAULT PAUSED</h2>
+          <p>Security timer suspended.</p>
+          <div class="overlay-actions">
+            <button type="button" id="resumeBtn" class="gh-btn gh-btn-primary">Resume</button>
+            <button type="button" id="pauseRestartBtn" class="gh-btn">Restart</button>
+            <button type="button" id="pauseMenuBtn" class="gh-btn back-to-welcome-btn">Welcome Page</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="endOverlay" class="game-overlay hidden">
+        <div class="overlay-card">
+          <h2 id="endTitle">VAULT UNLOCKED</h2>
+          <p id="endMessage">Sequence verified.</p>
+          <div class="stat-grid">
+            <div class="stat-box">
+              <div class="label">Score</div>
+              <div class="val" id="endScore">0</div>
+            </div>
+            <div class="stat-box">
+              <div class="label">Best Score</div>
+              <div class="val" id="endBest">0</div>
+            </div>
+          </div>
+          <div class="overlay-actions">
+            <button type="button" id="nextLevelBtn" class="gh-btn gh-btn-primary">Next Vault</button>
+            <button type="button" id="retryBtn" class="gh-btn">Play Again</button>
+            <button type="button" class="gh-btn back-to-welcome-btn">Welcome Page</button>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="./js/common.js"></script>
+  <script src="./js/game.js"></script>
+</body>
+</html>

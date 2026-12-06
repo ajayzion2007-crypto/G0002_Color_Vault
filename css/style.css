@@ -1,0 +1,32 @@
+/* G0002 - Color Vault Neon Theme */
+body.theme-vault {
+  --theme-accent: #f472b6;
+  --theme-grad: linear-gradient(135deg, #ec4899, #8b5cf6);
+  --theme-border: rgba(236, 72, 153, 0.4);
+  background: radial-gradient(circle at 25% 20%, #240b36 0%, #100820 55%, #050712 100%);
+}
+
+.vault-bg-neon {
+  position: fixed;
+  inset: 0;
+  background-image:
+    radial-gradient(circle at 80% 25%, rgba(236, 72, 153, 0.1) 0%, transparent 45%),
+    radial-gradient(circle at 15% 75%, rgba(139, 92, 246, 0.1) 0%, transparent 45%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.vault-pulse {
+  animation: vaultKeyPulse 2.2s ease-in-out infinite;
+}
+
+@keyframes vaultKeyPulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.45; }
+}
+
+.game-id-badge {
+  background: rgba(236, 72, 153, 0.18);
+  border-color: rgba(236, 72, 153, 0.45);
+  color: #f472b6;
+}
