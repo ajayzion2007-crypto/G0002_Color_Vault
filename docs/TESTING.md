@@ -13,3 +13,7 @@
 - [x] `PLAY GAME` transitions cleanly to active gameplay
 - [x] `INSTRUCTIONS` modal and `Sound` toggle work
 - [x] `Pause`, `Resume`, and `Restart` work without page reload
+
+- Verified `Escape` closes welcome instructions modal cleanly
+- Verified `touch-action: manipulation` and `overflow-x: hidden` mobile safeguards
+- Verified `tests/smoke-check.mjs` asset size and `requestAnimationFrame` loop checks
