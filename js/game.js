@@ -343,6 +343,12 @@
     drawSlotRow(state.targetSeq, 66, 'TARGET VAULT COMBINATION', true);
     drawSlotRow(state.selectedSeq, 178, 'YOUR SELECTED SEQUENCE', false);
 
+    const remKeys = Math.max(0, state.targetSeq.length - state.selectedSeq.length);
+    ctx.fillStyle = remKeys === 0 ? '#34d399' : '#94a3b8';
+    ctx.font = 'bold 11px Consolas, monospace';
+    ctx.textAlign = 'center';
+    ctx.fillText(remKeys === 0 ? 'SEQUENCE FULL — PRESS ENTER OR SPACE' : `SELECT ${remKeys} MORE COLOR${remKeys > 1 ? 'S' : ''}`, W / 2, 240);
+
     // Feedback banner
     if (state.feedbackTimer > 0) {
       ctx.fillStyle = state.feedbackColor;
