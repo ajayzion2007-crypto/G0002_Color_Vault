@@ -533,3 +533,23 @@ button {
 .gh-btn:focus-visible {
   box-shadow: var(--focus-ring);
 }
+
+@media (max-width: 900px) {
+  .game-hud {
+    grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  }
+}
+
+@media (max-width: 480px) {
+  .welcome-topbar,
+  .welcome-main {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+  .game-topbar {
+    padding: 8px 10px;
+  }
+  .game-stage-wrap {
+    min-height: 320px;
+  }
+}
