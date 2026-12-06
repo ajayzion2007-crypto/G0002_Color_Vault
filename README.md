@@ -111,3 +111,11 @@ This repository deploys automatically via GitHub Actions (`.github/workflows/dep
 ## Credits
 
 Developed by **Team T113**. Licensed under the [MIT License](./LICENSE).
+
+---
+
+## Automated Smoke Test & Scripts
+
+- Start local server: `npm start` (or `python -m http.server 5500`)
+- Run standalone smoke test: `npm test`
+- Press `Escape` or `P` anytime during gameplay to pause/resume (auto-pauses when switching browser tabs).
